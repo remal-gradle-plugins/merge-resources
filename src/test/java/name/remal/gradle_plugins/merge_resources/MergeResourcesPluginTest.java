@@ -38,6 +38,7 @@ class MergeResourcesPluginTest {
     }
 
     @Test
+    @SuppressWarnings("PreferCharsetOverload") // exercises the String-taking overload
     void addTextResourceMergerDoesNotThrowException() {
         var mergeResources = project.getExtensions().getByType(MergeResourcesExtension.class);
         assertDoesNotThrow(() ->
