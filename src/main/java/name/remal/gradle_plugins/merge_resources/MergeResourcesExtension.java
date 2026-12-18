@@ -101,7 +101,7 @@ public abstract class MergeResourcesExtension {
         String charset,
         CustomTextResourceMergerFunction resourceMerger
     ) {
-        addTextResourceMerger(singletonList(include), charset, resourceMerger);
+        addTextResourceMerger(singletonList(include), Charset.forName(charset), resourceMerger);
     }
 
     public void addTextResourceMerger(

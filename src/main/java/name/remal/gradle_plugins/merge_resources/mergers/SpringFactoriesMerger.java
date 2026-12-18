@@ -29,6 +29,7 @@ public abstract class SpringFactoriesMerger extends ResourceMerger {
 
     private static final Pattern IMPL_DELIMITER = Pattern.compile(",");
 
+    @SuppressWarnings("UndefinedEquals") // LookupTranslator requires CharSequence keys
     private static final CharSequenceTranslator ESCAPER = new AggregateTranslator(
         new LookupTranslator(Stream.of("\\", " ", "=", ":", "#", "!")
             .collect(toMap(identity(), it -> "\\" + it))
